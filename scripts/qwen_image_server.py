@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 SITE = os.path.expanduser("~/.venvs/qwen21/site")
-MODEL = os.path.expanduser("~/Downloads/qwen-image-2.1")
+MODEL = os.path.expanduser("~/MiniMax-H3-Deploy/models/qwen-image-2.1")
 CACHE = os.path.expanduser("~/.cache/h3qwen")
 
 RATIOS = {

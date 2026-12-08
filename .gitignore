@@ -19,3 +19,4 @@ workflows/.index.json
 workflows/image_z_image_turbo.json
 *.log
 projects/
+models/
