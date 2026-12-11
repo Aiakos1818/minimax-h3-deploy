@@ -2223,7 +2223,10 @@ def make_handler(mgr):
                 if mgr.current:
                     self._json(409, {"ok": False, "msg": "有分镜在跑, 先取消"}); return
                 subprocess.run(["bash", os.path.expanduser("~/ComfyUI-Deploy/stop.sh")], check=False)
-                self._json(200, {"ok": True, "msg": "已停止 ComfyUI, 显存已释放"}); return
+                qwen_was = stop_qwen_server()
+                msg = ("已停止 ComfyUI 与 Qwen-Image, 显存已释放" if qwen_was
+                       else "已停止 ComfyUI, 显存已释放")
+                self._json(200, {"ok": True, "msg": msg}); return
             if u.path == "/api/output/delete":
                 try:
                     length = int(self.headers.get("Content-Length") or 0)
@@ -4927,7 +4930,7 @@ function closeView(){
 }
 
 async function releaseVram(){
-  const ok=await askConfirm('停止 ComfyUI 并释放显存？下次生成需冷启动。','释放显存','停止');
+  const ok=await askConfirm('停止 ComfyUI 与 Qwen-Image 并释放显存？下次生成需冷启动。','释放显存','停止');
   if(!ok) return;
   fetch('/api/service/stop',{method:'POST'}).then(async r=>{ const j=await r.json(); notice(j.msg||'ok'); refreshState(); }); }
 
